@@ -53,4 +53,20 @@ while choix != "7":
     elif choix == "7":
         print("Au revoir")
     else:
-        print("Choix invalide")
+            print("Choix invalide")
+
+            
+    etudiant = {
+        "matricule": matricule,
+        "nom": nom,
+        "prenom": prenom,
+        "age": age,
+        "filiere": filiere
+    }
+    print("Étudiant enregistré avec succès")
+    print("----- Résumé -----")
+    print("Matricule :", etudiant["matricule"])
+    print("Nom :", etudiant["nom"])
+    print("Prénom :", etudiant["prenom"])
+    print("Âge :", etudiant["age"])
+    print("Filière :", etudiant["filiere"])
