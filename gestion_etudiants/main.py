@@ -161,3 +161,46 @@ if critere == "nom" or critere == "age":
         print(e["matricule"], e["nom"], e["prenom"], e["age"])
 else:
     print("Critère invalide")
+    # ==================== PARTIE 6 : notes et moyennes ====================
+
+# On choisit l'étudiant à qui on ajoute les notes
+matricule_notes = input("Matricule de l'étudiant (saisie des notes) : ")
+
+trouve_notes = False
+for e in etudiants:
+    if e["matricule"] == matricule_notes:
+        trouve_notes = True
+        etudiant_notes = e
+
+if trouve_notes == False:
+    print("Aucun étudiant avec ce matricule")
+else:
+    # a) Demander les trois notes
+    # b) Vérifier que chaque note est comprise entre 0 et 20
+    note_python = float(input("Note de Python : "))
+    while note_python < 0 or note_python > 20:
+        print("Erreur : la note doit être comprise entre 0 et 20")
+        note_python = float(input("Note de Python : "))
+
+    note_maths = float(input("Note de Mathématiques : "))
+    while note_maths < 0 or note_maths > 20:
+        print("Erreur : la note doit être comprise entre 0 et 20")
+        note_maths = float(input("Note de Mathématiques : "))
+
+    note_anglais = float(input("Note d'Anglais : "))
+    while note_anglais < 0 or note_anglais > 20:
+        print("Erreur : la note doit être comprise entre 0 et 20")
+        note_anglais = float(input("Note d'Anglais : "))
+
+    # c) Stocker les notes dans un dictionnaire
+    notes = {
+        "Python": note_python,
+        "Mathématiques": note_maths,
+        "Anglais": note_anglais
+    }
+    etudiant_notes["notes"] = notes
+
+    # d) Calculer la moyenne
+    moyenne = (note_python + note_maths + note_anglais) / 3
+    etudiant_notes["moyenne"] = moyenne
+    print("Notes enregistrées. Moyenne :", round(moyenne, 2))
