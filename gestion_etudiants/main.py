@@ -204,3 +204,35 @@ else:
     moyenne = (note_python + note_maths + note_anglais) / 3
     etudiant_notes["moyenne"] = moyenne
     print("Notes enregistrées. Moyenne :", round(moyenne, 2))
+    # ==================== PARTIE 7 : bulletin de notes ====================
+
+matricule_bulletin = input("Matricule de l'étudiant (bulletin) : ")
+
+trouve_bulletin = False
+for e in etudiants:
+    if e["matricule"] == matricule_bulletin:
+        trouve_bulletin = True
+        if "notes" in e:
+            print("==================================")
+            print("         BULLETIN DE NOTES")
+            print("==================================")
+            print("Matricule :", e["matricule"])
+            print("Nom :", e["nom"])
+            print("Prénom :", e["prenom"])
+            print()
+            print("Matières".ljust(20), "Notes")
+            print("----------------------------------")
+            for matiere in e["notes"]:
+                print(matiere.ljust(20), e["notes"][matiere])
+            print("----------------------------------")
+            print("Moyenne générale".ljust(20), round(e["moyenne"], 2))
+            if e["moyenne"] >= 10:
+                print("Décision : ADMIS")
+            else:
+                print("Décision : AJOURNÉ")
+            print("==================================")
+        else:
+            print("Les notes de cet étudiant ne sont pas encore enregistrées")
+
+if trouve_bulletin == False:
+     print("Aucun étudiant avec ce matricule")
