@@ -6,6 +6,14 @@
 2. Ouvrir le terminal dans le dossier `gestion_etudiants`.
 3. Taper : `python main.py`
 
-## Partie 1 : saisie d'un étudiant
+## Menu et liste des étudiants
 
-![Saisie d'un étudiant](captures/partie1.png)
+![Menu et liste des étudiants](captures/main1.png)
+
+## Recherche et saisie des notes
+
+![Recherche et notes](captures/main2.png)
+
+## Bulletin de notes
+
+![Bulletin](captures/main3.png)
