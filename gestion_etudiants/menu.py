@@ -1,0 +1,12 @@
+def afficher_menu():
+    print("========================================")
+    print("        GESTION DES ETUDIANTS")
+    print("========================================")
+    print("1. Ajouter un étudiant")
+    print("2. Afficher les étudiants")
+    print("3. Rechercher un étudiant")
+    print("4. Enregistrer les notes")
+    print("5. Afficher le bulletin d'un étudiant")
+    print("6. Afficher les statistiques")
+    print("7. Quitter")
+    print("========================================")
