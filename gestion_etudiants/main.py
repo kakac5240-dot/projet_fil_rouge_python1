@@ -161,78 +161,43 @@ if critere == "nom" or critere == "age":
         print(e["matricule"], e["nom"], e["prenom"], e["age"])
 else:
     print("Critère invalide")
-    # ==================== PARTIE 6 : notes et moyennes ====================
+    # ==================== PARTIE 8 : statistiques de la classe ====================
 
-# On choisit l'étudiant à qui on ajoute les notes
-matricule_notes = input("Matricule de l'étudiant (saisie des notes) : ")
+evalues = 0
+admis = 0
+ajournes = 0
+somme = 0
+meilleure = 0
+plus_faible = 20
 
-trouve_notes = False
 for e in etudiants:
-    if e["matricule"] == matricule_notes:
-        trouve_notes = True
-        etudiant_notes = e
-
-if trouve_notes == False:
-    print("Aucun étudiant avec ce matricule")
-else:
-    # a) Demander les trois notes
-    # b) Vérifier que chaque note est comprise entre 0 et 20
-    note_python = float(input("Note de Python : "))
-    while note_python < 0 or note_python > 20:
-        print("Erreur : la note doit être comprise entre 0 et 20")
-        note_python = float(input("Note de Python : "))
-
-    note_maths = float(input("Note de Mathématiques : "))
-    while note_maths < 0 or note_maths > 20:
-        print("Erreur : la note doit être comprise entre 0 et 20")
-        note_maths = float(input("Note de Mathématiques : "))
-
-    note_anglais = float(input("Note d'Anglais : "))
-    while note_anglais < 0 or note_anglais > 20:
-        print("Erreur : la note doit être comprise entre 0 et 20")
-        note_anglais = float(input("Note d'Anglais : "))
-
-    # c) Stocker les notes dans un dictionnaire
-    notes = {
-        "Python": note_python,
-        "Mathématiques": note_maths,
-        "Anglais": note_anglais
-    }
-    etudiant_notes["notes"] = notes
-
-    # d) Calculer la moyenne
-    moyenne = (note_python + note_maths + note_anglais) / 3
-    etudiant_notes["moyenne"] = moyenne
-    print("Notes enregistrées. Moyenne :", round(moyenne, 2))
-    # ==================== PARTIE 7 : bulletin de notes ====================
-
-matricule_bulletin = input("Matricule de l'étudiant (bulletin) : ")
-
-trouve_bulletin = False
-for e in etudiants:
-    if e["matricule"] == matricule_bulletin:
-        trouve_bulletin = True
-        if "notes" in e:
-            print("==================================")
-            print("         BULLETIN DE NOTES")
-            print("==================================")
-            print("Matricule :", e["matricule"])
-            print("Nom :", e["nom"])
-            print("Prénom :", e["prenom"])
-            print()
-            print("Matières".ljust(20), "Notes")
-            print("----------------------------------")
-            for matiere in e["notes"]:
-                print(matiere.ljust(20), e["notes"][matiere])
-            print("----------------------------------")
-            print("Moyenne générale".ljust(20), round(e["moyenne"], 2))
-            if e["moyenne"] >= 10:
-                print("Décision : ADMIS")
-            else:
-                print("Décision : AJOURNÉ")
-            print("==================================")
+    if "moyenne" in e:
+        evalues = evalues + 1
+        somme = somme + e["moyenne"]
+        if e["moyenne"] >= 10:
+            admis = admis + 1
         else:
-            print("Les notes de cet étudiant ne sont pas encore enregistrées")
+            ajournes = ajournes + 1
+        if e["moyenne"] > meilleure:
+            meilleure = e["moyenne"]
+        if e["moyenne"] < plus_faible:
+            plus_faible = e["moyenne"]
 
-if trouve_bulletin == False:
-     print("Aucun étudiant avec ce matricule")
+print("==================================")
+print("     STATISTIQUES DE LA CLASSE")
+print("==================================")
+print("Nombre d'étudiants :", len(etudiants))
+print("Étudiants évalués :", evalues)
+print("Étudiants admis :", admis)
+print("Étudiants ajournés :", ajournes)
+if evalues > 0:
+    print("Moyenne de la classe :", round(somme / evalues, 2))
+    print("Meilleure moyenne :", round(meilleure, 2))
+    print("Plus faible moyenne :", round(plus_faible, 2))
+    print("Étudiants ayant une moyenne >= 15 :")
+    for e in etudiants:
+        if "moyenne" in e and e["moyenne"] >= 15:
+            print("-", e["prenom"], e["nom"], ":", round(e["moyenne"], 2))
+else:
+    print("Aucun étudiant évalué")
+print("==================================")
