@@ -349,7 +349,9 @@ def statistiques_classe(etudiants):
     else:
         print("Aucun étudiant évalué")
     print("==================================")
+moyenne_lambda = lambda n1, n2, n3: (n1 + n2 + n3) / 3
 
+print("Test lambda :", round(moyenne_lambda(15, 12, 16), 2))   # doit afficher 14.33
 
 # ---------- Programme principal ----------
 
